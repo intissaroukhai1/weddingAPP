@@ -349,6 +349,7 @@ const css = `
   95%  { opacity: 0.2; }
   100% { transform: translateY(105vh) rotate(480deg) translateX(40px); opacity: 0; }
 }
+  
 
 @media (max-width: 768px) {
   .db-header { padding: 28px 24px; }
@@ -561,10 +562,10 @@ export default function DashboardPage() {
                         <td><div className="inv-meta">📍 {inv.locationName}</div></td>
                         <td>
                           <div className="row-acts">
-                            <button className="ab e" onClick={() => router.push(`/dashboard/invitations/${inv.id}/edit`)}>✏ Edit</button>
+                            <button className="btn-icon-edit" onClick={() => router.push(`/dashboard/invitations/${inv.id}/edit`)}>✏ Edit</button>
                             <button className="ab gu" onClick={() => router.push(`/dashboard/invitations/${inv.id}/guests`)}>👥 Guests</button>
                             <button className="ab re" onClick={() => router.push(`/dashboard/invitations/${inv.id}/responses`)}>💌 Responses</button>
-                            <button className="ab de" onClick={() => handleDeleteInvitation(inv.id)}>🗑 Delete</button>
+                            <button className="btn-icon-del" onClick={() => handleDeleteInvitation(inv.id)}>🗑 Delete</button>
                           </div>
                         </td>
                       </tr>

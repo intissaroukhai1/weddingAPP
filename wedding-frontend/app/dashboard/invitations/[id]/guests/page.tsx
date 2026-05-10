@@ -37,7 +37,13 @@ const css = `
     radial-gradient(ellipse 45% 35% at 50% 100%, rgba(240,220,180,0.25) 0%, transparent 65%),
     var(--cream);
 }
-
+.btn-sm-copy {
+  font-size: 11px; font-weight: 500; padding: 8px 14px; border-radius: 50px;
+  cursor: pointer; border: 1px solid rgba(138,172,142,0.45); color: #3a7a50;
+  background: var(--sage-light); transition: transform 0.15s, background 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-sm-copy:hover { transform: translateY(-1px); background: rgba(138,172,142,0.22); }
 .mg-inner {
   position: relative; z-index: 1;
   max-width: 1200px; margin: 0 auto;
@@ -252,7 +258,7 @@ export default function ManageGuestsPage() {
     try {
       setIsSubmitting(true);
       await addGuest(invitationId, form);
-      setSuccessMessage("Guest added successfully! 🎉");
+      setSuccessMessage("Guest added successfully! 🎉You can now copy the invitation link.");
       setForm({ fullName: "", email: "", phone: "", guestCount: 1, note: "" });
       await loadGuests();
     } catch { setErrorMessage("Failed to add guest."); }
@@ -268,6 +274,24 @@ export default function ManageGuestsPage() {
       await loadGuests();
     } catch { setErrorMessage("Failed to delete guest."); }
   };
+  const handleCopyInviteLink = async (guestToken: string) => {
+  if (!guestToken) {
+    setErrorMessage("This guest does not have an invitation token.");
+    return;
+  }
+
+const publicSiteUrl =
+  process.env.NEXT_PUBLIC_PUBLIC_SITE_URL || window.location.origin;
+
+const inviteLink = `${publicSiteUrl.replace(/\/$/, "")}/invite/${guestToken}`;
+  try {
+    await navigator.clipboard.writeText(inviteLink);
+    setErrorMessage("");
+    setSuccessMessage("Invitation link copied! You can send it on Facebook Messenger.");
+  } catch {
+    setErrorMessage("Failed to copy invitation link.");
+  }
+};
 
   return (
     <>
@@ -369,15 +393,42 @@ export default function ManageGuestsPage() {
                         <td><span style={{ fontWeight: 600, fontSize: 14, color: "var(--ink)" }}>{guest.guestCount}</span></td>
                         <td><span className="g-token">{guest.token}</span></td>
                         <td>
-                          <div style={{ display: "flex", gap: 8 }}>
-                            <button className="btn-sm-edit" onClick={() => router.push(`/dashboard/invitations/${invitationId}/guests/${guest.id}/edit`)}>
-                              ✏ Edit
-                            </button>
-                            <button className="btn-sm-del" onClick={() => handleDeleteGuest(guest.id)}>
-                              🗑 Delete
-                            </button>
-                          </div>
-                        </td>
+  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+    <button
+      type="button"
+      className="btn-sm-copy"
+      onClick={() => handleCopyInviteLink(guest.token)}
+    >
+      Copier lien
+    </button>
+
+    <a
+      className="btn-sm-edit"
+      href={`/invite/${guest.token}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ textDecoration: "none" }}
+    >
+      Ouvrir
+    </a>
+
+    <button
+      type="button"
+      className="btn-sm-edit"
+      onClick={() => router.push(`/dashboard/invitations/${invitationId}/guests/${guest.id}/edit`)}
+    >
+      Edit
+    </button>
+
+    <button
+      type="button"
+      className="btn-sm-del"
+      onClick={() => handleDeleteGuest(guest.id)}
+    >
+      Delete
+    </button>
+  </div>
+</td>
                       </tr>
                     ))}
                   </tbody>
