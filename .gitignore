@@ -1,0 +1,22 @@
+# Node / Next.js
+wedding-frontend/node_modules/
+wedding-frontend/.next/
+wedding-frontend/out/
+wedding-frontend/.env.local
+wedding-frontend/.env*.local
+
+# .NET
+wedding-backend/bin/
+wedding-backend/obj/
+wedding-backend/.vs/
+
+# Logs
+*.log
+*.rar
+*.zip
+*.7z
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
